@@ -1,0 +1,150 @@
+# 🏀 NBA Performance Analysis (2024–25)
+
+Projeto desenvolvido em Python para analisar estatísticas da temporada 2024–25 da NBA utilizando **Pandas** e **Matplotlib**.
+
+O objetivo é comparar jogadores de maneira mais justa através da normalização por 36 minutos e visualizar relações entre volume de pontuação e eficiência ofensiva.
+
+---
+
+## Funcionalidades
+
+- Leitura automática dos dados em CSV
+- Normalização de estatísticas por 36 minutos
+- Ranking de pontuação por 36 minutos
+- Comparação entre volume e eficiência (True Shooting %)
+- Resumo estatístico por posição
+- Geração de gráficos
+
+---
+
+## Estatísticas utilizadas
+
+- Pontos
+- Rebotes
+- Assistências
+- Roubos
+- Tocos
+- Minutos por jogo
+- FG%
+- 3P%
+- TS%
+
+---
+
+## Tecnologias
+
+- Python 3
+- Pandas
+- Matplotlib
+
+---
+
+## Estrutura
+
+```
+.
+├── dados/
+│   └── nba_2024_25.csv
+├── src/
+│   └── analise_nba.py
+├── imagens/
+├── README.md
+└── requirements.txt
+```
+
+---
+
+## Como executar
+
+Clone o projeto
+
+```bash
+git clone https://github.com/SEU-USUARIO/nba-performance-analysis.git
+```
+
+Entre na pasta
+
+```bash
+cd nba-performance-analysis
+```
+
+Instale as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+Execute
+
+```bash
+python src/analise_nba.py
+```
+
+---
+
+## Análises realizadas
+
+### 1. Normalização por 36 minutos
+
+A produção ofensiva é ajustada para 36 minutos jogados, permitindo comparar atletas que possuem tempos de quadra diferentes.
+
+---
+
+### 2. True Shooting %
+
+É utilizada a métrica TS% para medir eficiência ofensiva considerando:
+
+- arremessos de 2 pontos
+- arremessos de 3 pontos
+- lances livres
+
+---
+
+### 3. Volume × Eficiência
+
+Gráfico de dispersão mostrando:
+
+- Volume de pontos
+- Eficiência ofensiva
+- Comparação entre posições
+
+---
+
+### 4. Médias por posição
+
+O programa calcula médias de:
+
+- Pontos
+- Rebotes
+- Assistências
+- TS%
+
+para armadores (G), alas (F) e pivôs (C).
+
+---
+
+## Exemplo de saída
+
+```
+PONTOS POR 36 MINUTOS
+
+Shai Gilgeous-Alexander
+Nikola Jokic
+Jayson Tatum
+...
+```
+
+---
+
+## Autor
+
+Diogo Severo Machado
+
+Graduando em Estatística (UFRGS)
+
+Interesses:
+
+- Ciência de Dados
+- Estatística Aplicada
+- Sports Analytics
+- Machine Learning
