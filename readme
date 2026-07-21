@@ -1,150 +1,59 @@
-# 🏀 NBA Performance Analysis (2024–25)
+# Análise de Desempenho — NBA (2024–25)
 
-Projeto desenvolvido em Python para analisar estatísticas da temporada 2024–25 da NBA utilizando **Pandas** e **Matplotlib**.
+**Stack:** Python · pandas · matplotlib
 
-O objetivo é comparar jogadores de maneira mais justa através da normalização por 36 minutos e visualizar relações entre volume de pontuação e eficiência ofensiva.
+Análise de estatísticas da temporada 2024–25 da NBA, com foco em
+comparar jogadores de forma mais justa do que os totais brutos
+permitem, normalizando por tempo de quadra e cruzando volume de
+pontuação com eficiência ofensiva.
 
----
+Projeto pessoal, parte de uma linha de análise esportiva que aplico
+também ao Grêmio (ver `analise-desempenho-gremio`), testando a mesma
+lógica de normalização e comparação em outro esporte.
 
-## Funcionalidades
+## Problema
 
-- Leitura automática dos dados em CSV
-- Normalização de estatísticas por 36 minutos
-- Ranking de pontuação por 36 minutos
-- Comparação entre volume e eficiência (True Shooting %)
-- Resumo estatístico por posição
-- Geração de gráficos
+Comparar jogadores só pela pontuação total favorece quem jogou mais
+minutos, não necessariamente quem produziu melhor por tempo de quadra.
+Da mesma forma, comparar só por volume de pontos ignora o custo dessa
+pontuação, um jogador pode anotar muito com baixo aproveitamento. As
+duas comparações isoladas escondem informação que só aparece quando
+volume e eficiência são olhados juntos.
 
----
+## Abordagem
 
-## Estatísticas utilizadas
+- **Normalização por 36 minutos**, não por jogo. Jogadores com minutagem
+  muito diferente (banco vs. titular) não são comparáveis por médias
+  brutas por jogo; ajustar para um denominador comum de tempo de quadra
+  é o que torna o ranking justo.
+- **True Shooting % como métrica de eficiência**, em vez de FG% simples,
+  porque TS% pondera arremessos de 2, de 3 e lances livres pelo valor
+  real de cada um — um jogador com FG% baixo mas muitos 3 pontos e lances
+  livres pode ser mais eficiente do que o FG% isolado sugere.
+- **Gráfico de dispersão volume × eficiência**, em vez de dois rankings
+  separados, porque o insight está no cruzamento: jogadores no quadrante
+  de alto volume e alta eficiência são os outliers que interessam.
+- **Resumo por posição** (armador, ala, pivô) para controlar o fato de
+  que a expectativa de eficiência e volume muda por posição, comparar
+  pivô com armador sem segmentar distorce a leitura.
 
-- Pontos
-- Rebotes
-- Assistências
-- Roubos
-- Tocos
-- Minutos por jogo
-- FG%
-- 3P%
-- TS%
+## O que eu mudaria
 
----
+- Hoje a normalização usa só minutos por jogo como entrada. Um próximo
+  passo seria incorporar uso de posse (usage rate), que captura melhor
+  o quanto da ofensiva do time passa pelas mãos daquele jogador, não só
+  quanto tempo ele esteve em quadra.
+- O dado é estático (CSV baixado uma vez). Para manter atualizado ao
+  longo da temporada, faria sentido automatizar a atualização via alguma
+  fonte pública de estatísticas, como fiz no projeto do Grêmio com FBref.
 
-## Tecnologias
-
-- Python 3
-- Pandas
-- Matplotlib
-
----
-
-## Estrutura
-
-```
-.
-├── dados/
-│   └── nba_2024_25.csv
-├── src/
-│   └── analise_nba.py
-├── imagens/
-├── README.md
-└── requirements.txt
-```
-
----
-
-## Como executar
-
-Clone o projeto
+## Como rodar
 
 ```bash
-git clone https://github.com/SEU-USUARIO/nba-performance-analysis.git
-```
-
-Entre na pasta
-
-```bash
-cd nba-performance-analysis
-```
-
-Instale as dependências
-
-```bash
+git clone https://github.com/SeveroTk1345/analise-desempenho-nba.git
+cd analise-desempenho-nba
 pip install -r requirements.txt
-```
-
-Execute
-
-```bash
 python src/analise_nba.py
 ```
 
----
-
-## Análises realizadas
-
-### 1. Normalização por 36 minutos
-
-A produção ofensiva é ajustada para 36 minutos jogados, permitindo comparar atletas que possuem tempos de quadra diferentes.
-
----
-
-### 2. True Shooting %
-
-É utilizada a métrica TS% para medir eficiência ofensiva considerando:
-
-- arremessos de 2 pontos
-- arremessos de 3 pontos
-- lances livres
-
----
-
-### 3. Volume × Eficiência
-
-Gráfico de dispersão mostrando:
-
-- Volume de pontos
-- Eficiência ofensiva
-- Comparação entre posições
-
----
-
-### 4. Médias por posição
-
-O programa calcula médias de:
-
-- Pontos
-- Rebotes
-- Assistências
-- TS%
-
-para armadores (G), alas (F) e pivôs (C).
-
----
-
-## Exemplo de saída
-
-```
-PONTOS POR 36 MINUTOS
-
-Shai Gilgeous-Alexander
-Nikola Jokic
-Jayson Tatum
-...
-```
-
----
-
-## Autor
-
-Diogo Severo Machado
-
-Graduando em Estatística (UFRGS)
-
-Interesses:
-
-- Ciência de Dados
-- Estatística Aplicada
-- Sports Analytics
-- Machine Learning
+## Estrutura
